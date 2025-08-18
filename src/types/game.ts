@@ -60,6 +60,7 @@ export interface Card {
   level: number;
   maxLevel: number;
   category: string;
+  rarity: 'Common' | 'Rare' | 'Epic' | 'Legendary' | 'Mythic';
   unlockRequirement?: {
     cardId: string;
     level: number;

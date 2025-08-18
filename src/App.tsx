@@ -183,13 +183,28 @@ function App() {
   }, [completedTasks]);
 
   const handlePurchaseCard = useCallback((cardId: string) => {
-    // Card purchase logic would go here
-    console.log('Purchase card:', cardId);
+    const cardData = {
+      id: cardId,
+      level: 1,
+      purchaseTime: Date.now()
+    };
+    
+    setCards(prev => {
+      const existingCard = prev.find(c => c.id === cardId);
+      if (existingCard) {
+        return prev.map(c => c.id === cardId ? { ...c, level: c.level + 1 } : c);
+      } else {
+        return [...prev, cardData];
+      }
+    });
   }, []);
 
   const handleUpgradeCard = useCallback((cardId: string) => {
-    // Card upgrade logic would go here
-    console.log('Upgrade card:', cardId);
+    setCards(prev => prev.map(card => 
+      card.id === cardId 
+        ? { ...card, level: card.level + 1 }
+        : card
+    ));
   }, []);
 
   const handleEarnCoins = useCallback((amount: number) => {
